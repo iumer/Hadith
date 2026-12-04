@@ -1,6 +1,6 @@
 # Agent entrypoint
 
-1. Checkout **`cursor/app-interactive-mockup-db55`** (active mobile-app work).
+1. Work from **`main`** (all app work is merged there; branch off it for new changes).
 2. Read **[`summary.md`](./summary.md)** end-to-end.
 3. Follow **[`docs/AGENT_QA_PROTOCOL.md`](./docs/AGENT_QA_PROTOCOL.md)** and update **[`docs/ISSUE_LOG.md`](./docs/ISSUE_LOG.md)**.
 4. Install notes: **[`docs/INSTALL.md`](./docs/INSTALL.md)**.

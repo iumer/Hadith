@@ -1,29 +1,54 @@
-# Heart Threads / Hadith & Quran
+<div align="center">
 
-## Start here (humans + AI agents)
+<img src="docs/images/banner.jpg" alt="Sakinah: tell it how you feel, it finds you a verse or hadith for that moment" width="720">
 
-**Active app branch:** `cursor/app-interactive-mockup-db55`  
-**Full handoff (read first):** [`summary.md`](./summary.md)  
-**Install (iOS Expo Go + Android APK):** [`docs/INSTALL.md`](./docs/INSTALL.md)
+# 🤍 Sakinah
 
-```bash
-git clone https://github.com/iumer/Hadith.git
-cd Hadith
-git checkout cursor/app-interactive-mockup-db55
-git pull
-```
+**Tell it how you feel. It finds you a verse or hadith for that moment.**
+A calm mobile app, plus an open, fully referenced Hadith & Quran search engine behind it.
 
-Then open **`summary.md`** — corpus → moods → mockup → Expo app → card fixes → current status.
+[![Android APK](https://img.shields.io/badge/Android-download%20APK-3DDC84?logo=android&logoColor=white)](https://github.com/iumer/Hadith/releases/download/sakinah/Sakinah.apk)
+![Expo](https://img.shields.io/badge/Expo-React%20Native-000020?logo=expo)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![SQLite FTS5](https://img.shields.io/badge/SQLite-FTS5-003B57?logo=sqlite)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**Android APK (stable link, never changes):**  
-https://github.com/iumer/Hadith/releases/download/sakinah/Sakinah.apk  
-Older links (still updated with every build): https://github.com/iumer/Hadith/releases/download/android-preview/HeartThreads-preview.apk · https://github.com/iumer/Hadith/releases/download/android-preview-2026-10-22/HeartThreads-preview.apk
-
-Docs index: [`docs/README.md`](./docs/README.md) · living bugs: [`docs/ISSUE_LOG.md`](./docs/ISSUE_LOG.md)
+</div>
 
 ---
 
-# Hadith & Quran index and search
+## What's in this repo
+
+| Part | Folder | What it is |
+|---|---|---|
+| **Sakinah app** | [`app/`](app/) | Expo / React Native app (iOS + Android). Pick a mood card, pull it down, and read a matching ayah or hadith with Arabic, English and Urdu, its meaning and a short reflection. |
+| **Mood content** | [`moods/`](moods/) | 8 moods (sad, anxious, angry, happy, …) with sub-moods, each mapped to Quran and hadith passages with meaning and reflection. |
+| **Hadith search engine** | [`hadith/`](hadith/), [`data/`](data/) | 98,239 hadith in 20 collections with full references, gradings and a bilingual search engine. |
+| **Quran index** | [`quran/`](quran/) | Every ayah with Madani page, juz and ruku, Arabic + English + Urdu, full-text search. |
+| **Web mockup** | [`mockup/`](mockup/) | Interactive React prototype of the app's card fan and reading screens. |
+| **Docs** | [`docs/`](docs/) | Product overview, architecture, setup and builds, install guide, issue log. |
+
+## Get the app
+
+- **Android:** [download Sakinah.apk](https://github.com/iumer/Hadith/releases/download/sakinah/Sakinah.apk). The link always serves the newest build.
+- **iPhone:** run it through Expo Go (see below or [`docs/INSTALL.md`](docs/INSTALL.md)).
+
+## Run the app locally
+
+Requirements: Node.js 20+, and Expo Go on your phone.
+
+```bash
+git clone https://github.com/iumer/Hadith.git
+cd Hadith/app
+npm install
+npx expo start      # scan the QR code with Expo Go (same Wi-Fi)
+```
+
+More detail: [`docs/SETUP_AND_BUILDS.md`](docs/SETUP_AND_BUILDS.md) · full project handoff: [`summary.md`](summary.md).
+
+---
+
+## The Hadith & Quran search engine
 
 An indexed, searchable corpus of the major hadith collections **and** the Quran (Madani
 mushaf). Every hadith carries a complete reference: collection, hadith number, book
@@ -65,7 +90,7 @@ python -m hadith embed          # ~20 min on 4 CPU cores; writes data/build/embe
 Once `embeddings.npy` exists and `sentence-transformers` can be imported, search uses the
 semantic layer automatically. Pass `--no-semantic`, or `semantic=0` in the API, to turn it off.
 
-## Collections
+### Collections
 
 | Collection | Arabic | Compiler | Hadith | Books | Chapters | English | Urdu | Vol./page | Graded | Printed edition used for vol./page | Slug |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -106,7 +131,7 @@ Each hadith keeps every grade it was given, in `grades`. `grade` is the normalis
 `authentic_only` / `--authentic` keeps sahih and hasan only. The source edition of Musnad
 Ahmad has no grades.
 
-## Reference model
+### Reference model
 
 | Field | Meaning |
 |---|---|
@@ -132,7 +157,7 @@ number hint, and a monotonic window with a re-sync search. Spot checks:
 
 `print_align_score` in the corpus records the confidence of each match.
 
-## Search algorithm (`hadith/search.py`)
+### Search algorithm (`hadith/search.py`)
 
 1. **Reference parser.** Recognises collection names and aliases in English and Arabic,
    followed by a number (`8`, `8a`, `intro-3`) or by `vol V page P`. These go to a direct
@@ -175,7 +200,7 @@ number hint, and a monotonic window with a re-sync search. Spot checks:
 `tests/relevance_cases.py` holds 20 topic queries with hadith that are expected on the
 first page. Lexical search alone finds 19 of the 20.
 
-## Python API
+### Python API
 
 ```python
 from hadith.search import HadithIndex
@@ -203,7 +228,7 @@ HTTP (`python -m hadith serve`):
 
 All responses are JSON with CORS enabled.
 
-## Building an app on this
+### Building an app on this
 
 * **Data.** Ship `hadith.db` (about 320 MB; about 100 MB zipped). It is plain SQLite with
   FTS5, which is available in Android's SQLite, iOS/macOS, `sql.js`/wa-sqlite in the
@@ -219,7 +244,7 @@ All responses are JSON with CORS enabled.
   device, export `multilingual-e5-small` to ONNX (about 120 MB, or about 30 MB
   int8-quantised) and do a dot product against `embeddings.npy` (98k × 384 float16, 75 MB).
 
-## Rebuilding from the sources
+### Rebuilding from the sources
 
 ```bash
 python -m hadith download     # pinned revisions -> data/raw (~600 MB)
@@ -241,7 +266,7 @@ Sources, each pinned to a commit in `hadith/catalog.py`:
 
 Check each project's licence before redistributing the data in a published app.
 
-## Quran
+### Quran
 
 * **6,236 ayahs**, 114 surahs, 604 Madani mushaf pages, 30 juz.
 * Arabic (Uthmani Hafs), English (Saheeh International), Urdu (Muhammad Junagarhi).
@@ -284,7 +309,7 @@ python -m quran index        # -> data/build/quran.db
 Editions are pinned in `quran/catalog.py` (fawazahmed0/quran-api commit
 `93e6f649…`). Check upstream licences before redistributing in a published app.
 
-## Limitations
+### Limitations
 
 * Translations are those of the sources (mostly the sunnah.com translations). Arabic-only
   collections (Darimi, Ibn Khuzaymah, Ibn Hibban, Mustadrak, most of Ahmad) are searched
@@ -296,3 +321,12 @@ Editions are pinned in `quran/catalog.py` (fawazahmed0/quran-api commit
   authoritative.
 * Quran page numbers follow the standard Madani (King Fahd Complex) mushaf. Other printed
   layouts (Indo-Pak 15-line, etc.) differ.
+
+---
+
+## License
+
+Code: [MIT](LICENSE) © 2026 iUmer Farooq. Please keep the [NOTICE](NOTICE) file in forks and copies.
+Hadith and Quran texts and translations come from the upstream sources listed above and keep their own licenses.
+
+<div align="center"><br>Built by <a href="https://github.com/iumer">iUmer Farooq</a></div>

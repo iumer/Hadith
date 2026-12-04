@@ -2,8 +2,8 @@
 
 **Audience:** humans installing the app + any AI agent continuing the work.  
 **Last updated:** 2026-10-23 (Asia/Karachi)  
-**Working branch for the mobile app:** `cursor/app-interactive-mockup-db55`  
-**PR:** https://github.com/iumer/Hadith/pull/3  
+**Working branch for the mobile app:** `main` (all earlier feature branches are merged)  
+**PR:** https://github.com/iumer/Hadith/pull/3 (merged)  
 **Preferred Mac project folder:**  
 `/Users/geovision/Desktop/Developmentt/New Ideas/Hadith app`
 
@@ -46,8 +46,8 @@ git clone https://github.com/iumer/Hadith.git .
 ```bash
 cd "/Users/geovision/Desktop/Developmentt/New Ideas/Hadith app"
 git fetch origin
-git checkout cursor/app-interactive-mockup-db55
-git pull origin cursor/app-interactive-mockup-db55
+git checkout main
+git pull origin main
 cd app
 npm install
 ```
@@ -56,7 +56,7 @@ npm install
 
 ```bash
 cd "/Users/geovision/Desktop/Developmentt/New Ideas/Hadith app"
-git pull origin cursor/app-interactive-mockup-db55
+git pull origin main
 cd app
 npm install
 npx expo start
@@ -72,7 +72,7 @@ npx expo start
 ```bash
 cd "/Users/geovision/Desktop/Developmentt/New Ideas/Hadith app"
 git checkout -- app/package.json
-git pull origin cursor/app-interactive-mockup-db55
+git pull origin main
 ```
 
 **If Metro shows a red “babel-preset-expo” screen:** run `npm install` inside `app/` again (dep is already in the branch).
@@ -294,7 +294,7 @@ See `docs/MILESTONES.md`.
 3. **Real catalog data** — do not ship fake lorem passages.
 4. **Agent proof:** screenshots / issue log; no “should work” without evidence (`docs/AGENT_QA_PROTOCOL.md`).
 5. **Cloud agent** cannot run iOS Simulator or Android Emulator — gate on Expo web/mockup; **user** verifies devices.
-6. **Branches:** `cursor/<name>-db55`; app PR branch is `cursor/app-interactive-mockup-db55` (base chain toward `main` via earlier index branches).
+6. **Branches:** everything is merged into `main`. Create short-lived feature branches off `main` and merge them back by pull request.
 7. **No transaction PDFs** / unrelated deliverables.
 
 ---
@@ -302,7 +302,7 @@ See `docs/MILESTONES.md`.
 ## 7. How to continue (next agent checklist)
 
 1. Read `docs/ISSUE_LOG.md` and this file.
-2. Work on `cursor/app-interactive-mockup-db55` (or branch off it with `cursor/…-db55`).
+2. Work on `main` (or a feature branch off it).
 3. After mood edits: `python scripts/expand_mood_files.py && python scripts/build_catalog.py` (see `docs/CONTENT_AND_REPORTS.md`).
 4. Retest CardFan: swipe continuity, full pull reveal, back-from-Read not stuck.
 5. For Android tester builds: `cd app/android && ./gradlew assembleRelease` (with Android SDK), copy APK to `/opt/cursor/artifacts/HeartThreads-preview.apk`.

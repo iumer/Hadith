@@ -24,7 +24,7 @@ How we develop and how **you** get installs on iPhone and Android.
    mkdir -p "/Users/geovision/Desktop/Developmentt/New Ideas/Hadith app"
    cd "/Users/geovision/Desktop/Developmentt/New Ideas/Hadith app"
    git clone https://github.com/iumer/Hadith.git .
-   git checkout cursor/app-interactive-mockup-db55
+   git checkout main
    cd app
    npm install
    ```

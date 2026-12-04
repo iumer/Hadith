@@ -6,8 +6,8 @@ Full handoff + history: **[`../summary.md`](../summary.md)** (start at section 1
 
 ```bash
 cd "/Users/geovision/Desktop/Developmentt/New Ideas/Hadith app"
-git checkout cursor/app-interactive-mockup-db55
-git pull origin cursor/app-interactive-mockup-db55
+git checkout main
+git pull origin main
 cd app
 npm install
 npx expo start
